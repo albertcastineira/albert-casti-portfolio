@@ -6,6 +6,7 @@ const withNextIntl = createNextIntlPlugin();
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: {
+    globalNotFound: true,
     optimizePackageImports: ["lucide-react"],
   },
 };

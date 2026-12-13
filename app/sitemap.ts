@@ -1,20 +1,12 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "../lib/seo";
+import { routing } from "../i18n/routing";
+import { languageAlternates, localeUrls } from "../lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const locales = ["es", "en"];
-  const localeUrls = {
-    es: `${siteUrl}/es`,
-    en: `${siteUrl}/en`,
-  };
-
-  return locales.map((locale) => ({
-    url: `${siteUrl}/${locale}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: locale === "es" ? 1 : 0.9,
+  return routing.locales.map((locale) => ({
+    url: localeUrls[locale],
     alternates: {
-      languages: localeUrls,
+      languages: languageAlternates,
     },
   }));
 }

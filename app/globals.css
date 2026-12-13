@@ -22,6 +22,22 @@ body {
   background-color: #131313;
 }
 
+body:not([data-aos-duration]) [data-aos] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+html:has(.experience-dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.experience-dialog {
+  color-scheme: dark;
+  scrollbar-color: var(--text-muted) var(--ui-surface);
+}
+
 #about,
 #experience,
 #projects {
@@ -58,12 +74,16 @@ body {
     auto;
 }
 
-.hero-scramble-btn {
+.scramble-surface {
   position: relative;
   overflow: hidden;
 }
 
-.hero-scramble-btn::before {
+.scramble-action.scramble-surface {
+  translate: none;
+}
+
+.scramble-surface::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -71,7 +91,7 @@ body {
   background: linear-gradient(
     110deg,
     rgba(255, 255, 255, 0) 15%,
-    rgba(255, 255, 255, 0.32) 45%,
+    var(--scramble-highlight, rgba(255, 255, 255, 0.32)) 45%,
     rgba(255, 255, 255, 0) 70%
   );
   transform: translateX(-120%);
@@ -79,8 +99,8 @@ body {
   pointer-events: none;
 }
 
-.hero-scramble-btn:hover::before,
-.hero-scramble-btn:focus-visible::before {
+.scramble-action:is(:hover, :focus-visible).scramble-surface::before,
+.scramble-action:is(:hover, :focus-visible) .scramble-surface::before {
   opacity: 1;
   animation: scramble-scan 360ms ease-out;
 }
@@ -104,11 +124,10 @@ body {
   transition: text-shadow 180ms ease;
 }
 
-.hero-scramble-btn:hover .scramble-live-text-display,
-.hero-scramble-btn:focus-visible .scramble-live-text-display {
+.scramble-action:is(:hover, :focus-visible) .scramble-live-text-display {
   text-shadow:
-    0 0 7px rgba(186, 255, 170, 0.25),
-    0 0 16px rgba(115, 255, 162, 0.16);
+    0 0 7px var(--scramble-text-glow, rgba(186, 255, 170, 0.25)),
+    0 0 16px var(--scramble-text-glow, rgba(115, 255, 162, 0.16));
 }
 
 .futuristic-section {
@@ -432,8 +451,14 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-scramble-btn:hover::before,
-  .hero-scramble-btn:focus-visible::before,
+  .scramble-surface::before {
+    display: none;
+  }
+
+  .scramble-live-text-display {
+    transition: none;
+  }
+
   .futuristic-header::after,
   .hero-avatar-shell::before,
   .hero-avatar-shell::after,

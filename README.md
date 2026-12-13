@@ -1,64 +1,54 @@
-# Albert Castineira — Portfolio
+# Portfolio de Albert Castiñeira
 
-Portfolio personal de Albert Castineira, desarrollador Full Stack. Construido con Next.js 16, TypeScript, Tailwind CSS y next-intl, con soporte bilingüe (ES / EN), SEO técnico completo y diseño minimalista.
+Portfolio de un Software Engineer centrado en pagos, modernización de aplicaciones y desarrollo asistido por IA. La portada resume el perfil para recruiters y la experiencia y los proyectos aportan contexto técnico para equipos de ingeniería.
 
-<a href="https://albert-casti-portfolio.vercel.app">
-  <img 
-    src="https://albert-casti-portfolio.vercel.app/opengraph-image" 
-    alt="Preview de mi portfolio"
-    width="500"
-  />
-</a>
+[Abrir el portfolio](https://www.albertcasti.com/es)
 
-## Características
+## Desarrollo local
 
-- **Bilingüe** (ES / EN) con next-intl y prefijo de locale
-- **SEO técnico**: canonical, hreflang, JSON-LD (Person + WebSite), sitemap, robots.txt
-- **Secciones**: Hero, Sobre mí, Proyectos, Footer
-- **Diseño dark** con tipografía Space Grotesk y paleta minimalista
-- **Desplegable en Vercel** sin configuración adicional
-
-## Stack
-
-- [Next.js 16](https://nextjs.org) + Turbopack
-- TypeScript (strict)
-- Tailwind CSS v4
-- next-intl v4
-- react-icons
-
----
-
-## Getting Started
-
-First, run the development server:
+Usa una versión de Node.js compatible con Next.js 16 (mínimo 20.9) y npm.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+La web queda disponible en [localhost:3000](http://localhost:3000). La raíz elige el idioma según la preferencia del visitante. Puedes abrir directamente `/es`, `/en` o `/ca`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+El proyecto usa Next.js 16 con App Router y Turbopack, React 19, TypeScript, Tailwind CSS 4 y next-intl. Las fuentes Inter y Space Grotesk se cargan con `next/font`. La compilación normal necesita acceso a Google Fonts.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Estructura y contenido
 
-## Learn More
+| Ruta | Responsabilidad |
+| --- | --- |
+| `app/[locale]/page.tsx` | Composición de la portada, Sobre mí, experiencia, proyectos y pie de página |
+| `app/[locale]/layout.tsx` | Idioma del documento, fuentes, metadatos y proveedor de traducciones |
+| `app/[locale]/components/` | Secciones, botones, selector de idioma y diálogos de experiencia |
+| `i18n/literals.ts` | Textos de la UI, experiencia, proyectos y metadatos en los tres idiomas |
+| `i18n/routing.ts`, `proxy.ts`, `messages/` | Idiomas admitidos, negociación de idioma y mensajes de next-intl |
+| `app/globals.css`, `HeroSection.module.css` | Variables visuales, estilos compartidos y glitch de la portada |
+| `lib/seo.ts`, `lib/profile-schema.ts` | Dominio canónico, alternativas de idioma y datos estructurados del perfil |
+| `app/sitemap.ts`, `app/robots.ts`, `app/[locale]/social-preview/` | Sitemap, reglas de rastreo y vistas previas sociales localizadas |
 
-To learn more about Next.js, take a look at the following resources:
+Para cambiar un texto, actualiza sus equivalentes en español, inglés y catalán. Las listas de habilidades y proyectos tienen comprobaciones de paridad entre idiomas. Consulta [AGENTS.md](AGENTS.md) para los requisitos visuales, de accesibilidad y de contenido.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Validación
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+npm run start
+```
 
-## Deploy on Vercel
+En Windows, puedes usar `npm.cmd` y `npx.cmd` si la política de ejecución de PowerShell bloquea los scripts de npm. Si los tipos generados por Next están desactualizados tras mover rutas, ejecuta `npx next typegen` antes de TypeScript.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Abre los tres idiomas en móvil y escritorio. Comprueba los accesos de la portada, el selector de idioma, los diálogos de experiencia y sus controles de teclado.
+- En la compilación local de producción, verifica que `/es`, `/en` y `/ca` responden con HTTP 200 y tienen una canónica por idioma. Comprueba que `hreflang` coincide con el sitemap y que `x-default` apunta a `/es`.
+- Comprueba `/robots.txt`, `/sitemap.xml` y `/{idioma}/social-preview`. Una URL localizada inexistente debe devolver HTTP 404 con `noindex`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Producción
+
+El host canónico es [www.albertcasti.com](https://www.albertcasti.com/es) y está definido en `lib/seo.ts`. Un `NEXT_PUBLIC_SITE_URL` heredado de Vercel carece de efecto en la compilación de producción. En desarrollo, esa variable permite cambiar el origen de prueba.
+
+Tras un despliegue, comprueba los metadatos y códigos HTTP en el dominio público. El estado de indexación y los Core Web Vitals de usuarios reales se consultan en Search Console cuando hay datos disponibles.

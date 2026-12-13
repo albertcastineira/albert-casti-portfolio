@@ -1,14 +1,21 @@
-const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+import { routing } from "../i18n/routing";
 
-if (!configuredSiteUrl && process.env.NODE_ENV === "production") {
-  throw new Error(
-    "NEXT_PUBLIC_SITE_URL must be set in production to generate correct canonical URLs and sitemaps.",
-  );
-}
+export const productionSiteUrl = "https://www.albertcasti.com";
 
-export const siteUrl = (configuredSiteUrl ?? "http://localhost:3000").replace(
-  /\/+$/,
-  "",
+export const siteUrlObject = new URL(
+  process.env.NODE_ENV === "production"
+    ? productionSiteUrl
+    : process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000",
+);
+export const siteUrl = siteUrlObject.origin;
+
+export const localeUrls = Object.fromEntries(
+  routing.locales.map((locale) => [locale, `${siteUrl}/${locale}`]),
 );
 
-export const siteUrlObject = new URL(siteUrl);
+export const languageAlternates = {
+  ...localeUrls,
+  "x-default": localeUrls[routing.defaultLocale],
+};
+
+export const socialPreviewSize = { width: 1200, height: 630 };

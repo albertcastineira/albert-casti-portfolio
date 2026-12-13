@@ -1,5 +1,5 @@
 import { Space_Grotesk } from "next/font/google";
-import { Code2, Languages, Layers3, ShieldCheck, Wrench } from "lucide-react";
+import { Languages, Layers3, ShieldCheck, Wrench } from "lucide-react";
 import type { AboutMeLiterals } from "../../../i18n/literals";
 import SectionCard from "./SectionCard";
 
@@ -11,28 +11,12 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
 });
 
-function getBlockIcon(title: string) {
-  if (title === "SKILLS") {
-    return ShieldCheck;
-  }
-
-  if (
-    title === "LENGUAJES_DE_PROGRAMACION" ||
-    title === "PROGRAMMING_LANGUAGES"
-  ) {
-    return Languages;
-  }
-
-  if (title === "FRAMEWORKS") {
-    return Layers3;
-  }
-
-  if (title === "HERRAMIENTAS_&_IDE" || title === "TOOLS_&_IDE") {
-    return Wrench;
-  }
-
-  return Code2;
-}
+const blockIcons = {
+  skills: ShieldCheck,
+  languages: Languages,
+  frameworks: Layers3,
+  tools: Wrench,
+};
 
 export default function AboutMeSection({ literals }: AboutMeSectionProps) {
   return (
@@ -64,7 +48,7 @@ export default function AboutMeSection({ literals }: AboutMeSectionProps) {
         <div className="w-full grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
           {literals.blocks.map((block, index) =>
             (() => {
-              const BlockIcon = getBlockIcon(block.title);
+            const BlockIcon = blockIcons[block.id];
 
               return (
                 <SectionCard

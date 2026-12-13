@@ -1,19 +1,26 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { Inter } from "next/font/google";
 import { isAppLocale, literals } from "../../i18n/literals";
-import { siteUrl } from "../../lib/seo";
+import { routing } from "../../i18n/routing";
+import {
+  languageAlternates,
+  localeUrls,
+  siteUrlObject,
+  socialPreviewSize,
+} from "../../lib/seo";
+import "../globals.css";
+import "aos/dist/aos.css";
 
 const interFont = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const locales = ["en", "es"];
-
 export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
+  return routing.locales.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({
@@ -22,36 +29,71 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const resolvedLocale = isAppLocale(locale) ? locale : "es";
-  const pageTitle = "Albert Castineira | Full Stack Developer";
-  const seoDescription = literals[resolvedLocale].hero.seoDescription;
+  if (!isAppLocale(locale)) {
+    return { robots: { index: false, follow: true } };
+  }
+
+  const { hero, seo } = literals[locale];
+  const canonical = localeUrls[locale];
+  const image = `${canonical}/social-preview`;
 
   return {
+    metadataBase: siteUrlObject,
     title: {
-      absolute: pageTitle,
+      absolute: seo.title,
     },
-    description: seoDescription,
+    description: hero.seoDescription,
+    applicationName: seo.siteName,
+    authors: [{ name: hero.title }],
+    creator: hero.title,
+    publisher: hero.title,
+    icons: {
+      icon: "/favicon.ico",
+      shortcut: "/favicon.ico",
+      apple: "/favicon.ico",
+    },
     alternates: {
-      canonical: `${siteUrl}/${resolvedLocale}`,
-      languages: {
-        es: `${siteUrl}/es`,
-        en: `${siteUrl}/en`,
-        "x-default": `${siteUrl}/es`,
-      },
+      canonical,
+      languages: languageAlternates,
     },
     openGraph: {
-      title: pageTitle,
-      description: seoDescription,
-      locale: resolvedLocale === "es" ? "es_ES" : "en_US",
-      url: `${siteUrl}/${resolvedLocale}`,
+      type: "website",
+      siteName: seo.siteName,
+      title: seo.title,
+      description: hero.seoDescription,
+      locale: seo.openGraphLocale,
+      alternateLocale: routing.locales
+        .filter((alternate) => alternate !== locale)
+        .map((alternate) => literals[alternate].seo.openGraphLocale),
+      url: canonical,
       images: [
         {
-          url: `${siteUrl}/opengraph-image`,
-          width: 1200,
-          height: 630,
-          alt: "Albert Castineira portfolio preview",
+          url: image,
+          ...socialPreviewSize,
+          alt: seo.imageAlt,
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seo.title,
+      description: hero.seoDescription,
+      images: [{ url: image, alt: seo.imageAlt }],
+      creator: "@albertcastineira",
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+    verification: {
+      google: "TIeKO0RmQkFTItvuTnRza48gr9bG2ItEKra2A246Xro",
     },
   };
 }
@@ -64,52 +106,21 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const resolvedLocale = isAppLocale(locale) ? locale : "es";
+  const resolvedLocale = isAppLocale(locale) ? locale : routing.defaultLocale;
 
-  const messages = await getMessages();
-  const personJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Albert Castineira",
-    alternateName: "Albert Dev",
-    url: siteUrl,
-    image: `${siteUrl}/AlbertCastiñeira.png`,
-    jobTitle: "Full Stack Developer",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Barcelona",
-      addressCountry: "ES",
-    },
-    sameAs: [
-      "https://www.linkedin.com/in/albert-casti%C3%B1eira-aranda/",
-      "https://github.com/albertcastineira",
-    ],
-  };
-  const websiteJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Albert Castineira Portfolio",
-    url: siteUrl,
-    inLanguage: ["es", "en"],
-    publisher: {
-      "@type": "Person",
-      name: "Albert Castineira",
-    },
-  };
+  setRequestLocale(resolvedLocale);
+  const messages = await getMessages({ locale: resolvedLocale });
 
   return (
-    <div className={`${interFont.className} contents`}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-      />
-      <NextIntlClientProvider locale={resolvedLocale} messages={messages}>
-        {children}
-      </NextIntlClientProvider>
-    </div>
+    <html lang={resolvedLocale} className="h-full antialiased">
+      <body
+        className={`${interFont.className} flex min-h-full flex-col bg-[#131313]`}
+      >
+        <NextIntlClientProvider locale={resolvedLocale} messages={messages}>
+          {children}
+        </NextIntlClientProvider>
+        <Analytics />
+      </body>
+    </html>
   );
 }

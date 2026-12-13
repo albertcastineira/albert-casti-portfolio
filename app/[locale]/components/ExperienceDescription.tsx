@@ -2,21 +2,22 @@
 
 import { useSyncExternalStore } from "react";
 
-// January 1, 2022. Keep the start date here to change it in one place.
-export const EXPERIENCE_START_DATE = "2022-01-01";
+// The first role on the portfolio started in May 2021.
+const experienceStart = { year: 2021, month: 5 };
+const calendar = new Intl.DateTimeFormat("en", {
+  timeZone: "Europe/Madrid",
+  year: "numeric",
+  month: "numeric",
+});
 
 export function getExperienceYears(now = new Date()) {
-  const start = new Date(`${EXPERIENCE_START_DATE}T00:00:00Z`);
-  const anniversaryPending =
-    now.getUTCMonth() < start.getUTCMonth() ||
-    (now.getUTCMonth() === start.getUTCMonth() &&
-      now.getUTCDate() < start.getUTCDate());
-
-  return Math.max(0, now.getUTCFullYear() - start.getUTCFullYear() - Number(anniversaryPending));
+  const parts = calendar.formatToParts(now);
+  const year = Number(parts.find((part) => part.type === "year")?.value);
+  const month = Number(parts.find((part) => part.type === "month")?.value);
+  return Math.max(0, year - experienceStart.year - Number(month < experienceStart.month));
 }
 
 function subscribe(onChange: () => void) {
-  // Also refresh long-lived tabs and tabs returning from sleep.
   const timer = window.setInterval(onChange, 60_000);
   window.addEventListener("focus", onChange);
   document.addEventListener("visibilitychange", onChange);
@@ -31,14 +32,24 @@ function getServerSnapshot() {
   return null;
 }
 
+type ExperienceDescriptionProps = {
+  experience: { since: string; year: string; years: string };
+};
+
 export default function ExperienceDescription({
-  template,
-  fallback,
-}: {
-  template: string;
-  fallback: string;
-}) {
+  experience,
+}: ExperienceDescriptionProps) {
   const years = useSyncExternalStore(subscribe, getExperienceYears, getServerSnapshot);
-  // The static HTML stays accurate even before hydration or without JavaScript.
-  return years === null ? fallback : template.replace("{years}", String(years));
+  const description =
+    years === null || years === 0
+      ? experience.since
+      : years === 1
+        ? experience.year
+        : experience.years.replace("{years}", String(years));
+
+  return (
+    <p className="text-sm leading-snug font-semibold text-neutral-200 min-[375px]:text-base md:text-lg">
+      {description}
+    </p>
+  );
 }

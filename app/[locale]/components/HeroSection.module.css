@@ -1,0 +1,49 @@
+.slices {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  clip-path: inset(50% 0);
+  text-shadow: -2px 0 #f9b5ac, 2px 0 var(--primary-foreground);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .primaryButton:is(:hover, :focus-visible) .slices {
+    animation: interference 600ms steps(1, end);
+  }
+}
+
+@keyframes interference {
+  0%,
+  88%,
+  100% {
+    clip-path: inset(50% 0);
+    transform: translateX(0);
+  }
+  10% {
+    clip-path: inset(18% 0 63%);
+    transform: translateX(-6px);
+  }
+  24% {
+    clip-path: inset(62% 0 18%);
+    transform: translateX(7px);
+  }
+  40% {
+    clip-path: inset(34% 0 47%);
+    transform: translateX(4px);
+  }
+  53% {
+    clip-path: inset(8% 0 81%);
+    transform: translateX(-5px);
+  }
+  68% {
+    clip-path: inset(48% 0 34%);
+    transform: translateX(-7px);
+  }
+  80% {
+    clip-path: inset(73% 0 13%);
+    transform: translateX(5px);
+  }
+}

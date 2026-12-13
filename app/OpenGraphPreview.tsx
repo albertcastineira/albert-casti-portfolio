@@ -1,14 +1,10 @@
 import { ImageResponse } from "next/og";
+import { literals, type AppLocale } from "../i18n/literals";
+import { routing } from "../i18n/routing";
+import { productionSiteUrl, socialPreviewSize } from "../lib/seo";
 
-export const alt =
-  "Portfolio profesional de Albert Castineira con proyectos, experiencia y stack Full Stack";
-export const size = {
-  width: 1200,
-  height: 630,
-};
-export const contentType = "image/png";
-
-export default function OpenGraphImage() {
+export function renderOpenGraphPreview(locale: AppLocale) {
+  const { header, hero, seo } = literals[locale];
   return new ImageResponse(
     <div
       style={{
@@ -55,7 +51,6 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "68px 72px",
-          zIndex: 2,
         }}
       >
         <div
@@ -75,7 +70,7 @@ export default function OpenGraphImage() {
               display: "flex",
             }}
           >
-            ALBERT_DEV
+            {header.brand}
           </div>
           <div
             style={{
@@ -84,7 +79,7 @@ export default function OpenGraphImage() {
               display: "flex",
             }}
           >
-            Portfolio profesional
+            {seo.previewLabel}
           </div>
         </div>
 
@@ -104,7 +99,7 @@ export default function OpenGraphImage() {
               display: "flex",
             }}
           >
-            Albert Castineira
+            {hero.title}
           </div>
           <div
             style={{
@@ -114,19 +109,17 @@ export default function OpenGraphImage() {
               display: "flex",
             }}
           >
-            Proyectos, experiencia y stack técnico
+            {seo.previewTitle}
           </div>
           <div
             style={{
-              fontSize: 30,
+              fontSize: 26,
               color: "#d4d4d4",
               lineHeight: 1.35,
               display: "flex",
             }}
           >
-            Sitio bilingue con trayectoria profesional, proyectos reales y
-            perfil Full Stack enfocado en React, Next.js, TypeScript y
-            desarrollo web escalable.
+            {hero.description}
           </div>
         </div>
 
@@ -144,7 +137,7 @@ export default function OpenGraphImage() {
               display: "flex",
             }}
           >
-            albertcastineira.dev
+            {new URL(productionSiteUrl).hostname}
           </div>
           <div
             style={{
@@ -153,11 +146,14 @@ export default function OpenGraphImage() {
               display: "flex",
             }}
           >
-            ES / EN · Contacto disponible
+            {routing.locales.map((code) => code.toUpperCase()).join(" / ")}
           </div>
         </div>
       </div>
     </div>,
-    size,
+    {
+      ...socialPreviewSize,
+      headers: { "Cache-Control": "public, max-age=3600" },
+    },
   );
 }

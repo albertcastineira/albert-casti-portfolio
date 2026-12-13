@@ -1,6 +1,7 @@
 import { Square } from "lucide-react";
 import { Space_Grotesk } from "next/font/google";
 import type { ExperienceLiterals } from "../../../i18n/literals";
+import ExperienceDetails from "./ExperienceDetails";
 import SectionCard from "./SectionCard";
 
 type ExperienceSectionProps = {
@@ -46,7 +47,7 @@ export default function ExperienceSection({
               key={`${job.company}-${job.period}`}
               variant="experience"
               aosDelay={index * 85}
-              className="relative px-5 md:px-6 py-4 md:py-5"
+              className="relative px-5 pt-4 pb-16 md:px-6 md:pt-5 md:pb-18"
             >
               {index === 0 && (
                 <div className="absolute top-2 right-2 md:top-4 md:right-4">
@@ -81,6 +82,45 @@ export default function ExperienceSection({
                   </li>
                 ))}
               </ul>
+              <ExperienceDetails
+                company={job.company}
+                role={job.role}
+                period={job.period}
+                openLabel={literals.details.open}
+                closeLabel={literals.details.close}
+                contentLabel={literals.details.content}
+              >
+                <div className="space-y-5 px-4 py-5 text-base leading-relaxed text-(--text-soft) sm:p-6">
+                  <section>
+                    <h4 className={`${spaceGrotesk.className} mb-1 font-semibold text-white`}>
+                      {literals.details.context}
+                    </h4>
+                    <p>{job.details.context}</p>
+                  </section>
+                  <section>
+                    <h4 className={`${spaceGrotesk.className} mb-1 font-semibold text-white`}>
+                      {literals.details.contributions}
+                    </h4>
+                    <ul className="list-outside list-disc space-y-2 pl-5 marker:text-(--primary)">
+                      {job.details.contributions.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  </section>
+                  <section>
+                    <h4 className={`${spaceGrotesk.className} mb-2 font-semibold text-white`}>
+                      {literals.details.technologies}
+                    </h4>
+                    <ul className="flex flex-wrap gap-2">
+                      {job.details.technologies.map((technology) => (
+                        <li key={technology} className="border border-(--ui-border) px-2.5 py-0.5 text-sm">
+                          {technology}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                </div>
+              </ExperienceDetails>
             </SectionCard>
           ))}
         </div>

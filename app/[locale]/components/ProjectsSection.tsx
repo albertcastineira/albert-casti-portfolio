@@ -76,7 +76,7 @@ export default function ProjectsSection({ literals }: ProjectsSectionProps) {
                     href={getLiveUrl(featuredProject)}
                     target="_blank"
                     rel="noreferrer"
-                    className={`${spaceGrotesk.className} project-action-btn inline-flex items-center gap-2 rounded-full border border-(--primary) px-4 py-2 text-sm text-(--primary) transition hover:bg-(--primary) hover:text-black`}
+                    className={`${spaceGrotesk.className} project-action-btn inline-flex items-center gap-2 border border-(--primary) px-4 py-2 text-sm text-(--primary) transition hover:bg-(--primary) hover:text-black`}
                   >
                     {literals.liveLabel}
                     <ArrowUpRight size={16} />
@@ -87,7 +87,7 @@ export default function ProjectsSection({ literals }: ProjectsSectionProps) {
                     href={getGithubUrl(featuredProject)}
                     target="_blank"
                     rel="noreferrer"
-                    className={`${spaceGrotesk.className} project-action-btn inline-flex items-center gap-2 rounded-full border border-neutral-700 px-4 py-2 text-sm text-white transition hover:border-white`}
+                    className={`${spaceGrotesk.className} project-action-btn inline-flex items-center gap-2 border border-neutral-700 px-4 py-2 text-sm text-white transition hover:border-white`}
                   >
                     {literals.sourceLabel}
                     <FaGithub className="h-4 w-4" />
@@ -129,7 +129,7 @@ export default function ProjectsSection({ literals }: ProjectsSectionProps) {
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`${literals.liveLabel} ${project.title}`}
-                        className="project-icon-btn rounded-full border border-neutral-800 p-2 text-white"
+                        className="project-icon-btn border border-neutral-800 p-2 text-white"
                       >
                         <ArrowUpRight size={16} />
                       </a>
@@ -140,7 +140,7 @@ export default function ProjectsSection({ literals }: ProjectsSectionProps) {
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`${literals.sourceLabel} ${project.title}`}
-                        className="project-icon-btn rounded-full border border-neutral-800 p-2 text-white"
+                        className="project-icon-btn border border-neutral-800 p-2 text-white"
                       >
                         <FaGithub className="h-4 w-4" />
                       </a>
