@@ -222,6 +222,30 @@ export const literals = {
       comingSoonDescription: "Nuevo proyecto en desarrollo.",
       items: [
         {
+          title: "AI-CORE",
+          description:
+            "Con AI-CORE puedo reutilizar mis agentes y flujos de trabajo en distintos proyectos y asistentes de IA. Incluye por defecto agentes y skills que ayudan a la IA a dar resultados más completos y precisos. En una revisión de código, por ejemplo, aplican primero las reglas del repositorio y añaden comprobaciones que esas reglas no cubren.",
+          technologies: [
+            "Python",
+            "Markdown",
+            "PowerShell",
+            "AI",
+            "AI HARNESS",
+            "CODEX",
+            "CLAUDE",
+            "COPILOT",
+          ],
+          liveUrl: "https://ai-core-project.github.io/AI-CORE/",
+          githubUrl: "https://github.com/AI-CORE-PROJECT/AI-CORE",
+        },
+        {
+          title: "AI-CORE for VS Code",
+          description:
+            "Centraliza tus chats de Codex, Claude Code y GitHub Copilot CLI en un solo panel de VS Code. Elige el modelo, retoma conversaciones o continúa la tarea con otro proveedor a partir de un resumen del chat. Escribe / para acceder a los agentes y skills de AI-CORE.",
+          technologies: ["JavaScript", "VS Code API", "Node.js"],
+          githubUrl: "https://github.com/AI-CORE-PROJECT/ai-core-vscode",
+        },
+        {
           title: "Albert Casti Portfolio",
           description:
             "Este portfolio personal ha sido diseñado y programado por mí desde 0, definiendo arquitectura, UI, experiencia responsive y sistema de internacionalización completo.",
@@ -507,6 +531,30 @@ export const literals = {
       comingSoonTitle: "Coming Soon",
       comingSoonDescription: "New project in development.",
       items: [
+        {
+          title: "AI-CORE",
+          description:
+            "I built AI-CORE to reuse my agents and workflows across projects and AI assistants. Its built-in agents and skills help AI assistants deliver more thorough and accurate results. During a code review, for example, they apply the repository’s rules first, then run additional checks to cover any gaps.",
+          technologies: [
+            "Python",
+            "Markdown",
+            "PowerShell",
+            "AI",
+            "AI HARNESS",
+            "CODEX",
+            "CLAUDE",
+            "COPILOT",
+          ],
+          liveUrl: "https://ai-core-project.github.io/AI-CORE/",
+          githubUrl: "https://github.com/AI-CORE-PROJECT/AI-CORE",
+        },
+        {
+          title: "AI-CORE for VS Code",
+          description:
+            "Manage your Codex, Claude Code and GitHub Copilot CLI chats in one VS Code panel. Choose a model, resume a conversation or use a chat summary to continue the task with another provider. Type / to access AI-CORE agents and skills.",
+          technologies: ["JavaScript", "VS Code API", "Node.js"],
+          githubUrl: "https://github.com/AI-CORE-PROJECT/ai-core-vscode",
+        },
         {
           title: "Albert Casti Portfolio",
           description:
@@ -801,6 +849,30 @@ export const literals = {
       comingSoonTitle: "Pròximament",
       comingSoonDescription: "Estic desenvolupant un projecte nou.",
       items: [
+        {
+          title: "AI-CORE",
+          description:
+            "Amb AI-CORE puc reutilitzar els meus agents i fluxos de treball en diferents projectes i assistents d’IA. Inclou per defecte agents i skills que ajuden la IA a oferir resultats més complets i precisos. En una revisió de codi, per exemple, apliquen primer les regles del repositori i afegeixen comprovacions que aquestes regles no cobreixen.",
+          technologies: [
+            "Python",
+            "Markdown",
+            "PowerShell",
+            "AI",
+            "AI HARNESS",
+            "CODEX",
+            "CLAUDE",
+            "COPILOT",
+          ],
+          liveUrl: "https://ai-core-project.github.io/AI-CORE/",
+          githubUrl: "https://github.com/AI-CORE-PROJECT/AI-CORE",
+        },
+        {
+          title: "AI-CORE for VS Code",
+          description:
+            "Centralitza els teus xats de Codex, Claude Code i GitHub Copilot CLI en un sol panell de VS Code. Tria el model, reprèn converses o continua la tasca amb un altre proveïdor a partir d’un resum del xat. Escriu / per accedir als agents i les skills d’AI-CORE.",
+          technologies: ["JavaScript", "VS Code API", "Node.js"],
+          githubUrl: "https://github.com/AI-CORE-PROJECT/ai-core-vscode",
+        },
         {
           title: "Albert Casti Portfolio",
           description:

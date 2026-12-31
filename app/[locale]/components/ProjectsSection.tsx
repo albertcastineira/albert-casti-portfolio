@@ -53,8 +53,8 @@ export default function ProjectsSection({ literals }: ProjectsSectionProps) {
             aosDelay={0}
             className="featured-project-glow shadow-[0_22px_50px_-30px_rgba(255,84,75,0.7)] p-5 md:p-8"
           >
-            <div className="mb-5 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-              <div className="max-w-3xl">
+            <div className="mb-5 grid gap-4 md:grid-cols-[1fr_auto] md:items-start">
+              <div>
                 <p
                   className={`${spaceGrotesk.className} mb-3 inline-flex items-center border border-(--primary) bg-[#211312] px-3 py-1 text-[11px] tracking-[0.16em] text-(--primary)`}
                 >
@@ -65,12 +65,13 @@ export default function ProjectsSection({ literals }: ProjectsSectionProps) {
                 >
                   {featuredProject.title}
                 </h3>
-                <p className="ui-muted-copy mt-4 max-w-2xl text-sm md:text-base">
-                  {featuredProject.description}
-                </p>
               </div>
 
-              <div className="flex flex-wrap gap-3">
+              <p className="ui-muted-copy text-sm md:col-span-2 md:text-base">
+                {featuredProject.description}
+              </p>
+
+              <div className="flex flex-wrap gap-3 md:col-start-2 md:row-start-1">
                 {getLiveUrl(featuredProject) && (
                   <a
                     href={getLiveUrl(featuredProject)}

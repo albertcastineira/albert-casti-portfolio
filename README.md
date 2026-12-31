@@ -4,6 +4,8 @@ Portfolio de un Software Engineer centrado en pagos, modernización de aplicacio
 
 [Abrir el portfolio](https://www.albertcasti.com/es)
 
+[Project documentation](docs/INDEX.md)
+
 ## Desarrollo local
 
 Usa una versión de Node.js compatible con Next.js 16 (mínimo 20.9) y npm.
