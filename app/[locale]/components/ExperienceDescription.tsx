@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useCalendarValue } from "./useCalendarValue";
 
 // The first role on the portfolio started in May 2021.
 const experienceStart = { year: 2021, month: 5 };
@@ -17,21 +17,6 @@ export function getExperienceYears(now = new Date()) {
   return Math.max(0, year - experienceStart.year - Number(month < experienceStart.month));
 }
 
-function subscribe(onChange: () => void) {
-  const timer = window.setInterval(onChange, 60_000);
-  window.addEventListener("focus", onChange);
-  document.addEventListener("visibilitychange", onChange);
-  return () => {
-    window.clearInterval(timer);
-    window.removeEventListener("focus", onChange);
-    document.removeEventListener("visibilitychange", onChange);
-  };
-}
-
-function getServerSnapshot() {
-  return null;
-}
-
 type ExperienceDescriptionProps = {
   experience: { since: string; year: string; years: string };
 };
@@ -39,7 +24,7 @@ type ExperienceDescriptionProps = {
 export default function ExperienceDescription({
   experience,
 }: ExperienceDescriptionProps) {
-  const years = useSyncExternalStore(subscribe, getExperienceYears, getServerSnapshot);
+  const years = useCalendarValue(getExperienceYears);
   const description =
     years === null || years === 0
       ? experience.since

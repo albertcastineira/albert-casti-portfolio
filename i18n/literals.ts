@@ -298,7 +298,7 @@ export const literals = {
       ],
     },
     footer: {
-      copyright: "© 2026 Albert Castiñeira. All rights reserved",
+      copyright: "© {year} Albert Castiñeira. All rights reserved",
       linkedinUrl: "https://www.linkedin.com/in/albert-casti%C3%B1eira-aranda/",
       githubUrl: "https://github.com/albertcastineira",
       linkedinAriaLabel: "LinkedIn",
@@ -608,7 +608,7 @@ export const literals = {
       ],
     },
     footer: {
-      copyright: "© 2026 Albert Castiñeira. All rights reserved",
+      copyright: "© {year} Albert Castiñeira. All rights reserved",
       linkedinUrl: "https://www.linkedin.com/in/albert-casti%C3%B1eira-aranda/",
       githubUrl: "https://github.com/albertcastineira",
       linkedinAriaLabel: "LinkedIn",
@@ -926,7 +926,7 @@ export const literals = {
       ],
     },
     footer: {
-      copyright: "© 2026 Albert Castiñeira. Tots els drets reservats.",
+      copyright: "© {year} Albert Castiñeira. Tots els drets reservats.",
       linkedinUrl: "https://www.linkedin.com/in/albert-casti%C3%B1eira-aranda/",
       githubUrl: "https://github.com/albertcastineira",
       linkedinAriaLabel: "LinkedIn",

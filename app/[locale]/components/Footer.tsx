@@ -1,3 +1,6 @@
+"use client";
+
+import { useCalendarValue } from "./useCalendarValue";
 import { Space_Grotesk } from "next/font/google";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import type { FooterLiterals } from "../../../i18n/literals";
@@ -10,7 +13,18 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
 });
 
+const yearFormat = new Intl.DateTimeFormat("en", {
+  timeZone: "Europe/Madrid",
+  year: "numeric",
+});
+
+function getCurrentYear() {
+  return Number(yearFormat.format());
+}
+
 export default function Footer({ literals }: FooterProps) {
+  const year = useCalendarValue(getCurrentYear);
+
   return (
     <footer
       data-aos="fade-up"
@@ -21,7 +35,7 @@ export default function Footer({ literals }: FooterProps) {
         className={`${spaceGrotesk.className} mx-auto flex w-full max-w-7xl items-center justify-between gap-4`}
       >
         <p className="text-xs text-[#8C8C8C] md:text-sm">
-          {literals.copyright}
+          {literals.copyright.replace("{year}", year === null ? "" : String(year))}
         </p>
 
         <div className="flex items-center gap-3">
